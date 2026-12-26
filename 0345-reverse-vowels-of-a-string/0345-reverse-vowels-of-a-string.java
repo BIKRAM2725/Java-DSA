@@ -1,39 +1,33 @@
 class Solution {
     public String reverseVowels(String s) {
-    
-        int i = 0;
-        int j = s.length()-1;
 
-        char[] arr = s.toCharArray();
+        char[] ch = s.toCharArray();
 
-        while(i <= j)
+        int left = 0;
+        int right = s.length()-1;
+
+        while(left < right )
         {
-            while(i <= j && !isVowel(arr[i]))
-            {
-                i++;
-            }
-            while(i <= j && !isVowel(arr[j]))
-            {
-                j--;
-            }
-            if(i <= j && isVowel(arr[i]) && isVowel(arr[j]))
-            {
-                char temp = arr[i];
-                arr[i] = arr[j];
-                arr[j] = temp;
-                i++;
-                j--;
-            }
+            while(left < right && !isVowel(ch[left])) left++;
+            while(left < right && !isVowel(ch[right])) right--;
 
-
+            if(isVowel(ch[left]) && isVowel(ch[right]))
+            {
+                char temp = ch[left];
+                ch[left] = ch[right];
+                ch[right] = temp;
+                left++;
+                right--;
+            }
         }
-
-        return new String(arr);
+        return new String(ch);
         
     }
+    public boolean isVowel(char a)
+    {
+        char cha = Character.toLowerCase(a);
 
-    public boolean isVowel(char ch){
-        ch = Character.toLowerCase(ch);
-        return ch == 'a' || ch == 'e' ||ch == 'i' ||ch == 'o' ||ch == 'u';
+        return cha == 'a' || cha == 'e' || cha == 'i' || cha == 'o' || cha == 'u';
     }
+
 }
